@@ -25,13 +25,20 @@ public partial class MainPage : ContentPage{
             return;
         }
 
-        
-        double resultado = RBc.IsChecked 
-            ? (valor - 32.0) * 5.0 / 9.0
-            : (valor * 9.0 / 5.0) + 32.0;
+        double resultado;
+        if (RBc.IsChecked)
+        {
+            resultado = (valor - 32.0) * 5.0 / 9.0;
+            TxtResultado.Text = "C";
+        }
+        else
+        {
+            resultado =  (valor * 9.0 / 5.0) + 32.0;
+            TxtResultado.Text = "F";
+        }
 
 
-        TxtResultado.Text = resultado.ToString("0.##", CultureInfo.InvariantCulture);
+        TxtResultado.Text = resultado.ToString("0.##", CultureInfo.InvariantCulture) + TxtResultado.Text;
 	}
 
     private void RBf_CheckedChanged(object sender, CheckedChangedEventArgs e)
