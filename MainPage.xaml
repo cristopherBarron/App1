@@ -1,0 +1,47 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiPrimeraApp.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            
+            <Grid VerticalOptions="Center"
+                HorizontalOptions="Fill"
+                Padding="16,0"
+                ColumnDefinitions="*,*"
+                ColumnSpacing="12">
+
+            <VerticalStackLayout Grid.Column="0" Spacing="6" RadioButtonGroup.GroupName="grupoTipos">
+                <Entry x:Name="TxtValorOrigen"
+                    Placeholder="Valor"
+                    Keyboard="Numeric" />
+                <Label x:Name="Unidades"
+                    Text="Unidades" />  
+                <RadioButton x:Name="RBf"
+                    Content="Fahrenheit"
+                    IsChecked="True"
+                    CheckedChanged="RBf_CheckedChanged"/>             
+                <RadioButton x:Name="RBc"
+                    Content="Celsius"
+                    CheckedChanged="RBc_CheckedChanged"/>    
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="1">
+                <Entry x:Name="TxtResultado"
+                        Placeholder="Resultado"
+                        Keyboard="Numeric"
+                        IsReadOnly="True"
+                        />
+                <Button x:Name="btnConvertir" 
+                        Text="Convertir"
+                        Clicked="btnConvertir_Clicked"
+                        />
+            </VerticalStackLayout>
+            </Grid>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
