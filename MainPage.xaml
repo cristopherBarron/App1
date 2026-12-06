@@ -1,9 +1,105 @@
-﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MiPrimeraApp.MainPage">
 
     <ScrollView>
-        <VerticalStackLayout>
+        <VerticalStackLayout Padding="20"
+                Spacing="10"
+                RadioButtonGroup.GroupName="Tamaño">
+            <HorizontalStackLayout>
+                <Label Text="A nombre de:"
+                        VerticalOptions="Center"/>
+                <Entry x:Name="entNombre" MinimumWidthRequest="620"/>
+            </HorizontalStackLayout>
+            <Label Text="Pide tu pizza"
+                    FontSize="26"/>
+            <RadioButton x:Name="rdbChica"
+                    Content="Chica"/>
+            <RadioButton x:Name="rdbMediana"
+                    Content="Mediana"
+                    IsChecked="True"/>
+            <RadioButton x:Name="rdbGrande"
+                    Content="Grande"/>
+            <Label Text="Ingredientes: "
+                    FontAttributes="Bold"/>
+
+            <HorizontalStackLayout>
+                <VerticalStackLayout>
+                    <HorizontalStackLayout>
+                        <CheckBox x:Name="chkJamon"/>
+                        <Label Text="Jamon"
+                                VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout>
+                        <CheckBox x:Name="chkPepperoni"/>
+                        <Label Text="Pepperoni"
+                                VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout>
+                        <CheckBox x:Name="chkChampinones"/>
+                        <Label Text="Champiñones"
+                                VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout>
+                        <CheckBox x:Name="chkCebolla"/>
+                        <Label Text="Cebolla"
+                                VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout>
+                        <CheckBox x:Name="chkChorizo"/>
+                        <Label Text="Chorizo"
+                                VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+                <VerticalStackLayout>
+                    <HorizontalStackLayout>
+                        <CheckBox x:Name="chkExtraQueso"/>
+                        <Label Text="Extra Queso"
+                                VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout>
+                        <CheckBox x:Name="chkChile"/>
+                        <Label Text="Chile"
+                                VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout>
+                        <CheckBox x:Name="chkCarnibora"/>
+                        <Label Text="Carnibora"
+                                VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout>
+                        <CheckBox x:Name="chkTocino"/>
+                        <Label Text="Tocino"
+                                VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout>
+                        <CheckBox x:Name="chkAceitunas"/>
+                        <Label Text="Aceitunas"
+                                VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+        <Label Text="Tipo de enrtrega: " FontAttributes="Bold"/>
+        <Picker x:Name="pckEntrega" Title="Selecciona entrega" SelectedIndex="0">
+                <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                                <x:String>Recoger en tienda</x:String>
+                                <x:String>A domicilio (+30)</x:String>
+                        </x:Array>
+                </Picker.ItemsSource>
+        </Picker>
+            <HorizontalStackLayout Spacing="12" Padding="20">
+                <Button Text="Borrar orden"
+                        Pressed="OnBorrar"/>
+                <Button Text="Ordenar"
+                        Pressed="OnOrdenar"/>
+            </HorizontalStackLayout>
+
+            <Label x:Name="lbResumen"
+                    FontSize="18"/>
+
         </VerticalStackLayout>
     </ScrollView>
 
