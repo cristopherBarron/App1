@@ -3,8 +3,16 @@
              x:Class="MiPrimeraApp.MainPage">
 
     <ScrollView>
-        <VerticalStackLayout>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <Label Text="Mi primera app" FontSize="30" FontAttributes="Bold"/>
+
+            <HorizontalStackLayout>
+                <Entry  x:Name="entNombre" Placeholder="Escribe tu nombre" MinimumWidthRequest="300"/>
+                <Button Text="Saludar" Pressed="OnSaludar"/>
+            </HorizontalStackLayout>
+
+            <Label x:Name="lblResultado" Text="" FontAttributes="Bold"/> 
         </VerticalStackLayout>
     </ScrollView>
-
+ 
 </ContentPage>
